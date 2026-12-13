@@ -1,0 +1,4 @@
+interface:
+  display_name: "DiffSeed"
+  short_description: "Find a small input where two implementations disagree"
+  default_prompt: "Use $diffseed to compare these two local functions and turn a smaller failing case into a regression test."

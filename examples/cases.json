@@ -1,0 +1,13 @@
+[
+ {"item_count":0, "page_size":10},
+ {"item_count":0, "page_size":1},
+ {"item_count":1, "page_size":1},
+ {"item_count":2, "page_size":1},
+ {"item_count":1, "page_size":20},
+ {"item_count":19, "page_size":20},
+ {"item_count":20, "page_size":20},
+ {"item_count":21, "page_size":20},
+ {"item_count":98, "page_size":25},
+ {"item_count":100, "page_size":25},
+ {"item_count":101, "page_size":25}
+]

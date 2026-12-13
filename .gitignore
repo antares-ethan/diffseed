@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+node_modules/
+artifacts/
+outputs/
+dist/
+private/
+.env*
+*.log
+example-output/
+coverage/
+*.egg-info/
+.pytest_cache/

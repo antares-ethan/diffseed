@@ -1,0 +1,15 @@
+{
+  "name": "diffseed-checks",
+  "private": true,
+  "type": "module",
+  "description": "Development-only report playback tests and README recordings",
+  "scripts": {
+    "record": "node record.mjs",
+    "test": "node browser.mjs"
+  },
+  "devDependencies": {
+    "gifenc": "1.0.3",
+    "playwright-core": "1.65.1",
+    "pngjs": "7.0.0"
+  }
+}

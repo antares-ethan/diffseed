@@ -1,0 +1,25 @@
+[
+  {
+    "width": 760,
+    "height": 1024,
+    "mode": "gallery",
+    "theme": "forest",
+    "dpr": 2,
+    "filters": [
+      "new",
+      "popular"
+    ],
+    "context": {
+      "device": "tablet",
+      "language": "zh-CN"
+    }
+  },
+  {
+    "width": 1280,
+    "mode": "gallery"
+  },
+  {
+    "width": 768,
+    "mode": "list"
+  }
+]

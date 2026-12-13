@@ -1,0 +1,53 @@
+name: Release checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.11'
+          - os: macos-latest
+            python: '3.12'
+          - os: windows-latest
+            python: '3.12'
+    env:
+      PYTHONUTF8: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Rebuild the ZIP and run both demos from it
+        run: python tools/package.py
+      - name: Check the offline HTML in Chrome
+        if: runner.os == 'Linux'
+        run: |
+          npm ci --prefix tools --no-fund --no-audit --ignore-scripts
+          python skills/diffseed/scripts/diffseed.py demo --out artifacts/en
+          python skills/diffseed/scripts/diffseed.py demo --lang zh --out artifacts/zh
+          python skills/diffseed/scripts/diffseed.py compare examples/previous.py examples/refactor.py --fn page_count --cases examples/cases.json --sweep item_count=0:31 --keep item_count --keep page_size --out artifacts/other
+          node tools/browser.mjs artifacts/en
+          node tools/browser.mjs artifacts/zh
+          node tools/browser.mjs artifacts/other
+          cd dist
+          sha256sum -c SHA256SUMS

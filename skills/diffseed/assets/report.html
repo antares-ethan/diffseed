@@ -1,0 +1,213 @@
+<!doctype html><html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>DiffSeed</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#182337;--mute:#566173;--line:#d7d9d7;--card:#fffefa;--blue:#244dbb;--ember:#b84317;--orange:#ff6830;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif}
+main{max-width:1150px;width:91%;margin:auto;padding-bottom:40px}
+header,.word,.row,.choices,.numbers,.num,.key,.sampleRow,.state{display:flex;align-items:center;gap:12px}
+header,.row,.sampleRow{justify-content:space-between;flex-wrap:wrap}
+header{min-height:80px;padding:14px 0;border-bottom:1px solid var(--line)}
+.word{font-weight:750;font-size:24px;letter-spacing:-.9px;gap:9px}
+.word svg{width:34px;height:34px}
+button,select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 15px;line-height:1.4;cursor:pointer;color:var(--ink);max-width:100%}
+button,select,input{font-family:inherit;font-weight:600;font-size:14px;transition:background .16s,transform .16s}
+button:hover{background:#e7ebfa;transform:translateY(-1px)}button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled{cursor:default;opacity:.55;transform:none}button.dark{background:var(--ink);color:white;border-color:var(--ink)}button.dark:hover{background:#304662}
+.lead{margin:32px 0 26px}
+h1{font-weight:640;font-size:clamp(31px,3.5vw,47px);line-height:1.17;letter-spacing:-.04em;margin:0 0 10px}
+h2{font-size:18px;font-weight:620;letter-spacing:-.02em;margin:0}
+p{color:var(--mute);margin:0}
+.note,code,.readout,.badge{font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.note{color:var(--mute)}
+#subject{color:var(--blue);font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.numbers{gap:25px;flex-wrap:wrap}
+.num{display:grid;gap:0}
+.num b{font:540 34px/1.2 var(--mono);letter-spacing:-1px}
+.num small{font-size:13px;color:var(--mute)}
+.num[data-kind=changed] b{color:var(--ember)}
+.slab{background:var(--card);padding:23px 25px;border:1px solid var(--line);border-radius:16px;margin:18px 0}
+.key{font-size:13px;color:var(--mute);flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:11px;height:11px;background:#cddcfa;border:1px solid #a6b9e2;border-radius:3px}
+.key .hot{background:var(--orange);border-color:#d95827}
+#band{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(36px,1fr);overflow-x:auto;gap:5px;margin:16px -5px 3px;padding:5px;scrollbar-width:thin}
+#band button{height:46px;padding:0;border:0;border-radius:6px;background:#dce6fb;box-shadow:inset 0 -3px 0 #b3c4ed;color:#284979;font:500 12px var(--mono)}
+#band .changed{background:var(--orange);color:#2b190d;box-shadow:inset 0 -3px 0 #da491a}
+#band .unscored,#band .unstable{background:#e3e2de;box-shadow:none}
+#band button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+#band button:hover{transform:translateY(-3px);filter:saturate(1.4)}
+#axisLabels{color:var(--mute);font:12px var(--mono);display:flex;justify-content:space-between;gap:9px}
+#axisLabels span{overflow-wrap:anywhere}#axisLabels span:nth-child(2){color:var(--ink);font-weight:650}
+.sampleRow{margin:21px 0 15px}
+#back{border-color:#edc5b4;background:#fff3e9;color:#9a3c18}
+#back:hover{background:#ffe3d1}
+#sample{max-width:min(48vw,375px);font:14px var(--mono);text-overflow:ellipsis;overflow:hidden}
+.state{font-weight:610;gap:10px;max-width:100%;overflow-wrap:anywhere}.state .badge{flex:none}
+.badge{background:#e5ecfb;color:#254695;padding:4px 9px;border-radius:6px}
+.changed .badge{background:#ffeadc;color:var(--ember)}
+.unstable .badge,.unscored .badge{background:#f0efe8;color:var(--mute)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pane{min-width:0;padding:19px 22px;border-radius:13px;background:#f2f5fc}
+#right{background:#f3f3f0}
+[data-status=changed] #right{background:#fff0e6}
+.pane .row{color:#34496a;font-size:14px;font-weight:620;gap:5px}
+[data-status=changed] #right .row{color:#9c411f}
+.pane code{font-size:12px;color:var(--mute)}
+.pane pre{font:500 15px/1.5 var(--mono);margin:16px 0 2px;max-height:260px;overflow:auto}
+pre,textarea{overflow-wrap:anywhere;white-space:pre-wrap;tab-size:2}
+[data-demo="true"] .pane pre{font-size:28px;line-height:1.2;letter-spacing:-.025em}
+.tiles{margin-top:17px;display:grid;gap:7px}
+.tiles i{background:#4267c8;border-radius:5px;height:22px}
+#right .tiles i{background:#58789c}
+[data-status=changed] #right .tiles i{background:#eb6b34}
+#why{margin-top:14px;font-size:14px;overflow-wrap:anywhere}
+.progress{display:flex;align-items:center;gap:22px;margin:18px 0 12px}
+#shrink{width:100%;accent-color:var(--blue);cursor:ew-resize;min-width:0;height:35px;margin:0}
+#reduction{white-space:nowrap;color:var(--blue);font-size:14px}
+#input,#fallback{padding:18px 21px;background:#182337;color:#e9efed;border-radius:11px;font:14px/1.68 var(--mono);margin:12px 0;max-height:340px;overflow:auto;width:100%}
+#fallback{min-height:140px}
+#hint{font-size:13px;line-height:1.6}
+details{border-bottom:1px solid var(--line)}summary{padding:15px 0;cursor:pointer;color:var(--blue);font-weight:600}
+#all{font:13px/1.5 var(--mono);max-height:370px;overflow:auto}
+footer{margin:20px 0;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:760px){main{width:92%}header{min-height:70px}.lead{margin:26px 0 16px;gap:16px}.numbers{gap:18px;width:100%}.num b{font-size:27px}.slab{padding:16px;margin:13px 0;border-radius:13px}.sampleRow{gap:9px;margin:17px 0 12px}.choices{width:100%;flex-wrap:wrap;gap:6px}#sample{flex:1;min-width:100px;max-width:none;width:100%}.pane{padding:14px}.pair{gap:9px}.pane code{font-size:11px}#band{gap:4px}#band button{font-size:12px}#band .changed{font-size:13px}.progress{gap:13px}.word{font-size:21px}.word svg{width:30px;height:30px}.note{font-size:12px}#input{padding:13px;font-size:13px}.row{gap:8px}.tiles i{height:15px}.tiles{gap:5px}h2{font-size:16px}button,select{font-size:13px;padding-inline:10px}}
+@media(max-width:390px){.key{gap:10px}.numbers{gap:14px}.pane{padding:12px}.num b{font-size:24px}.num small{font-size:12px}#sample{font-size:12px}#subject{font-size:12px}.word{gap:6px}#axisLabels{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main>
+<header><div class="word"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#193359"/><path d="M10 27V9m0 11c9 0 14-3 14-10" stroke="#f7f5ed" stroke-width="2.6"/><circle cx="10" cy="27" r="3" fill="#f7f5ed"/><circle cx="10" cy="9" r="3" fill="#94caff"/><circle cx="24" cy="10" r="4" fill="#ff7943"/></svg>DiffSeed</div><code id="subject"></code></header>
+<div class="row lead"><div><h1 id="title"></h1><p id="intro"></p></div><div class="numbers" id="stats"></div></div>
+<div class="slab">
+<div id="range">
+<div class="row"><h2 id="bandTitle"></h2><div class="key"><span><i></i><span id="same"></span></span><span><i class="hot"></i><span id="different"></span></span></div></div>
+<div id="band" role="group"></div>
+<div id="axisLabels"><span id="lo"></span><span id="at"></span><span id="hi"></span></div>
+</div>
+<div class="sampleRow"><div class="state" id="state"><span class="badge" id="badge"></span><span id="field"></span></div>
+<div class="choices"><select id="sample"></select><button id="back"></button></div></div>
+<div class="pair" id="pair" aria-live="polite">
+<div class="pane"><div class="row"><b id="before"></b><code id="old"></code></div><pre id="beforeValue"></pre><div class="tiles" id="oldTiles" hidden></div></div>
+<div class="pane" id="right"><div class="row"><b id="after"></b><code id="new"></code></div><pre id="afterValue"></pre><div class="tiles" id="newTiles" hidden></div></div>
+</div>
+<p id="why"></p>
+</div>
+<div class="slab">
+<div class="row"><h2 id="minTitle"></h2><button class="dark" id="copy"></button></div>
+<div class="progress" id="reducer"><input type="range" id="shrink" min="0" step="1"><output id="reduction" class="readout"></output></div>
+<pre id="input"></pre><textarea id="fallback" aria-label="JSON" hidden readonly></textarea>
+<p id="hint"></p></div>
+<details><summary id="rawTitle"></summary><pre id="all"></pre></details>
+<footer id="limits"></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=k=>document.getElementById(k),set=(k,v)=>$(k).textContent=v;
+const d=JSON.parse($("data").textContent), rows=d.cases,w=d.witness;
+const t=(a,b)=>d.lang==="zh"?b:a,pretty=v=>JSON.stringify(v,null,2);
+document.documentElement.lang=t("en","zh-CN");document.body.dataset.demo=String(d.demo);
+const labels={same:t("Same","相同"),changed:t("Changed","不同"),unscored:t("Unscored","未评定"),unstable:t("Unstable","不稳定")};
+const sweep=rows.map((r,i)=>({...r,i})).filter(r=>r.sample!==null).sort((a,b)=>a.sample-b.sample);
+const first=rows.findIndex(r=>r.status==="changed");
+const initial=first<0?0:first;
+let selected,copyText,timer;
+const word=t("Copy input","复制输入");
+function subtitle(){
+ if(d.demo)return t("Both versions match on either side of 768 px. Inspect the exact boundary.","两侧宽度都正常，恰好在 768 px 时列数变了。");
+ return t("Observed outputs on the supplied inputs and probes.","根据样例和探测输入，逐项比较实际返回值。");
+}
+const texts={
+ subject:d.fn+"(input)",title:d.demo?t("One pixel, one column.","差一像素，少了一列"):first>=0?t("Behavior changed","两版行为有差异"):t("Comparison results","行为对照结果"),
+ intro:subtitle(),bandTitle:d.demo?t("Viewport width","视口宽度"):t("Sweep · ","逐值对照 · ")+d.axis,
+ same:labels.same,different:labels.changed,before:t("Baseline","旧版"),after:t("Candidate","新版"),
+ old:d.old,new:d.new,back:t("First difference","首个差异"),rawTitle:t("See selected observation","查看原始对照记录"),
+ limits:t("Results cover these inputs only. Check that smaller inputs are valid and the old behavior is intended before adopting a test.","结论只覆盖本次输入。采用回归测试前，先确认精简后的输入合法，并且旧行为符合业务预期。")
+};
+for(const [id,value] of Object.entries(texts))set(id,value);
+function number(key,label,count){
+ const stat=document.createElement("div");stat.className="num";stat.dataset.kind=key;
+ const b=document.createElement("b"),small=document.createElement("small");
+ b.textContent=count;small.textContent=label;stat.append(b,small);$("stats").append(stat);
+}
+number("total",t("Cases","输入总数"),rows.length);
+for(const key of Object.keys(labels))if(d.summary[key]||["same","changed"].includes(key))number(key,labels[key],d.summary[key]);
+const compareValue=(r)=>Object.hasOwn(r,"value")?pretty(r.value):r.error?t("Throws ","抛出 ")+r.error:t("Unsupported output","不支持的返回值");
+function label(r,i){
+ return r.sample!==null?(d.axis+" = "+r.sample):t("Case ","样例 ")+(i+1)+"  ·  "+labels[r.status];
+}
+rows.forEach((r,i)=>{const opt=document.createElement("option");opt.value=i;opt.textContent=label(r,i);$("sample").append(opt)});
+$("sample").setAttribute("aria-label",t("Select input","选择输入"));$("sample").onchange=()=>select(Number($("sample").value));
+$("back").onclick=()=>select(first);$("back").hidden=first<0;
+$("range").hidden=!sweep.length;
+if(sweep.length){
+ $("band").setAttribute("aria-label",texts.bandTitle);
+ const digits=Math.max(...sweep.map(r=>String(r.sample).length));
+ $("band").style.gridAutoColumns="minmax("+Math.max(40,8*(digits+2)+6)+"px,1fr)";
+ for(const r of sweep){
+   const b=document.createElement("button");b.className=r.status;b.dataset.index=r.i;
+   b.title=label(r,r.i)+" · "+labels[r.status];b.setAttribute("aria-label",b.title);
+   b.textContent=(r.status==="changed"?"! ":"")+String(r.sample);
+   b.onclick=()=>select(r.i);$("band").append(b);
+ }
+ set("lo",t("From ","起点 ")+sweep[0].sample);set("hi",t("To ","终点 ")+sweep.at(-1).sample);
+}
+function tiles(id,count){
+ const box=$(id);box.hidden=!d.demo;box.replaceChildren();
+ if(!d.demo)return;
+ box.style.gridTemplateColumns="repeat("+count+",1fr)";
+ for(let i=0;i<count*2;i++)box.append(document.createElement("i"));
+}
+function put(value){
+ copyText=pretty(value);set("input",copyText);set("copy",word);clearTimeout(timer);$("fallback").hidden=true;
+}
+function reduce(){
+ const i=Number($("shrink").value);put(w.steps[i]);
+ set("reduction",t("Step ","第 ")+(i+1)+" / "+w.steps.length+t(""," 步"));
+}
+$("shrink").oninput=reduce;$("shrink").setAttribute("aria-label",t("Reduction steps","精简过程"));
+function reveal(){
+ const band=$("band"),selected=band.querySelector('[aria-pressed="true"]');
+ if(!selected)return;
+ const range=band.getBoundingClientRect(),hit=selected.getBoundingClientRect();
+ if(hit.left<range.left+4||hit.right>range.right-4)band.scrollLeft+=hit.left+hit.width/2-range.left-range.width/2;
+}
+function select(i){
+ selected=i;const r=rows[i];$("sample").value=String(i);
+ for(const b of $("band").children)b.setAttribute("aria-pressed",String(Number(b.dataset.index)===i));
+ reveal();
+ set("at",label(r,i));$("pair").dataset.status=r.status;$("state").className="state "+r.status;
+ set("badge",labels[r.status]);set("field",r.field==="$"?t("Return value","返回结果"):r.field||"");
+ const suffix=observation=>d.demo?t(observation.value===1?" column":" columns"," 列"):"";
+ set("beforeValue",compareValue(r.before)+suffix(r.before));set("afterValue",compareValue(r.after)+suffix(r.after));
+ tiles("oldTiles",r.before.value);tiles("newTiles",r.after.value);
+ const notes={
+  same:t("The two values match on this input.","这个输入下，两版的返回值相同。"),
+  changed:d.demo?t("The old rule includes 768. The replacement excludes it.","旧版包含 768 这个边界值，新版把它排除在外。"):t("The first differing output path is shown above.","上方标出第一个不同的输出路径。"),
+  unscored:t("The baseline threw, or an output was outside the JSON contract.","旧版抛错，或返回值超出 JSON 比较范围。"),
+  unstable:t("The result changed between runs. Avoid pinning it in a regression test.","重跑结果不一致，暂不固定成回归测试。")
+ };
+ set("why",notes[r.status]);set("all",pretty(r));
+ const chosen=Boolean(w)&&i===first;
+ $("reducer").hidden=!chosen||w.steps.length<2;
+ set("minTitle",chosen?t("Reproduction input","复现输入"):t("Selected input","当前输入"));
+ if(chosen){
+  $("shrink").max=w.steps.length-1;$("shrink").value=w.steps.length-1;
+  reduce();
+  set("hint",w.attempts+t(" reduction probes. The input was rechecked in fresh processes."," 次精简探测。复现输入已在新进程中复测。")+(w.steps.length>1?t(" Drag to see the original input.","拖动滑块可回看原始输入和精简过程。"):""));
+ }else{
+  put(r.input);set("hint",t("The exact argument passed to both functions.","这是传给两个函数的同一份参数。"));
+ }
+}
+$("copy").onclick=async()=>{
+ const value=copyText;
+ try{await navigator.clipboard.writeText(value);if(copyText===value){set("copy",t("Copied","已复制"));timer=setTimeout(()=>set("copy",word),1800)}}
+ catch{if(copyText===value){$("fallback").hidden=false;$("fallback").value=value;$("fallback").select()}}
+};
+select(initial);
+new ResizeObserver(reveal).observe($("band"));
+</script></body></html>
