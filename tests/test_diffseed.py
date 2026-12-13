@@ -135,3 +135,17 @@ class DiffSeed(unittest.TestCase):
         self.assertEqual(report["witness"]["input"],{"item_count":1,"page_size":1})
         self.assertEqual(report["witness"]["field"],'$["pages"]')
         self.assertEqual([r["sample"] for r in report["cases"] if r["sample"] is not None and r["status"]=="changed"],[10,20,30])
+
+    def test_regression_paths_cross_windows_drives(self):
+        from pathlib import PureWindowsPath
+        from types import SimpleNamespace
+        from skills.diffseed.scripts.diffseed import regression
+        out = SimpleNamespace(resolve=lambda: PureWindowsPath("C:/runs/result"))
+        witness = {"input": {"n": 4}, "before": {"value": 1}}
+        for ext in ("mjs", "py"):
+            with self.subTest(ext=ext):
+                args = SimpleNamespace(new=PureWindowsPath("D:/repo with spaces/new."+ext),
+                                       new_fn="probe", out=out)
+                _,code = regression(args, witness)
+                self.assertIn('"D:/repo with spaces/new.'+ext+'"',code)
+                self.assertIn("DIFFSEED_MODULE",code)

@@ -29,7 +29,7 @@ $diffseed Compare page_count in before.py and after.py. Try empty pages,
 full pages and their neighbors. Keep both arguments valid. Leave the source alone.
 ```
 
-**Run only trusted, side-effect-free code.** Importing a module executes top-level code and its dependencies with your local permissions. The child processes provide no sandbox. Use synthetic or sanitized examples. Reports, witnesses and tests can contain your inputs and outputs. Your assistant's usual data policies still apply.
+**Run only trusted, side-effect-free code.** Importing a module executes top-level code and its dependencies with your local permissions. The child processes provide no sandbox. Use synthetic or sanitized examples. Reports, witnesses and tests can contain your inputs and outputs. Generated tests use an absolute module path when the output and code are on different Windows drives. Your assistant's usual data policies still apply.
 
 ## Run the CLI
 

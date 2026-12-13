@@ -234,9 +234,14 @@ def compare(args):
 
 
 def regression(args,w):
-    path = os.path.relpath(args.new, args.out.resolve()).replace(os.sep,"/")
-    if not path.startswith((".","/")):
-        path="./"+path
+    out = args.out.resolve()
+    if args.new.drive.casefold() != out.drive.casefold():
+        # Windows cannot express a relative path across drives or network shares.
+        path = args.new.as_posix()
+    else:
+        path = os.path.relpath(args.new, out).replace(os.sep, "/")
+        if not path.startswith((".", "/")):
+            path = "./" + path
     sample=encode(encode(w["input"]))
     expected=encode(encode(w["before"]["value"]))
     if args.new.suffix.lower() in JS:
