@@ -1,14 +1,14 @@
 # DiffSeed
 
-[English](README.md) · [下载中文交互演示](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-demo-zh.html) · [下载 Skill 安装包](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-0.1.0.zip)
+[**在线交互演示**](https://antares-ethan.github.io/diffseed/zh/) · [English Demo](https://antares-ethan.github.io/diffseed/) · [English](README.md) · [离线 HTML](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-demo-zh.html) · [Skill 安装包](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-0.1.0.zip)
 
 **哪一个输入能让重构前后的代码表现不同？** DiffSeed 用同一批输入跑两个版本，找出可复现的差异，再精简输入，生成回归测试。
 
 画廊宽度为 767 和 769 像素时，两版都正常。恰好在 **768 像素**，原来的两列变成了一列。DiffSeed 从七个字段里保留了 `{"width":768}`，并生成了一个在旧版通过、新版失败的测试。
 
-![在 767、768、769 三个宽度间切换，回看复现输入从七个字段缩减到一个字段的过程](docs/demo-zh.gif)
+[![在 767、768、769 三个宽度间切换，回看复现输入从七个字段缩减到一个字段的过程](docs/demo-zh.gif)](https://antares-ethan.github.io/diffseed/zh/)
 
-下载[离线演示](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-demo-zh.html)后用浏览器打开。点击相邻宽度，或把滑块拖回原始输入。示例检查了 19 组输入，发现 1 组行为差异。
+直接在浏览器打开[**在线交互演示**](https://antares-ethan.github.io/diffseed/zh/)（[English](https://antares-ethan.github.io/diffseed/)，或下载[离线 HTML](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-demo-zh.html)）。点击相邻宽度、把滑块拖回原始输入，或复制生成的回归测试。示例检查了 19 组输入，发现 1 组行为差异。
 
 ## 在编程助手里使用
 

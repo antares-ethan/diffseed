@@ -25,3 +25,7 @@ For a contribution, include a small, reviewed fixture that illustrates the behav
 ## Release check
 
 The manually triggered [release workflow](../.github/workflows/checks.yml) runs tests and packages on Linux, macOS and Windows. Linux also exercises the reports in a browser and checks the archive digests.
+
+## GitHub Pages demo
+
+The [Pages workflow](../.github/workflows/pages.yml) runs `python3 tools/build_pages.py --out artifacts/site` to build the bilingual live demo (`index.html`, `zh/index.html` and `.nojekyll`) directly from the DiffSeed CLI with no external dependencies, then deploys the generated directory through GitHub Pages.

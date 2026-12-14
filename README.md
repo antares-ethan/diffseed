@@ -1,14 +1,14 @@
 # DiffSeed
 
-[简体中文](README.zh-CN.md) · [Download the interactive demo](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-demo-en.html) · [Skill ZIP](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-0.1.0.zip)
+[**Live interactive demo**](https://antares-ethan.github.io/diffseed/) · [简体中文](README.zh-CN.md) · [Offline HTML](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-demo-en.html) · [Skill ZIP](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-0.1.0.zip)
 
 **Which input breaks the refactor?** Compare two local functions, shrink a reproducible difference and export a regression test.
 
 The gallery still looks right at 767 px and 769 px. At **768 px** a two-column layout becomes a single column. DiffSeed narrows seven fields down to `{"width":768}` and gives you a test that passes on the baseline and fails on the rewrite.
 
-![The gallery breakpoint demo compares 767, 768 and 769 pixels and reduces the input to its width](docs/demo-en.gif)
+[![The gallery breakpoint demo compares 767, 768 and 769 pixels and reduces the input to its width](docs/demo-en.gif)](https://antares-ethan.github.io/diffseed/)
 
-[Download the standalone HTML](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-demo-en.html) and open it in a browser. Try a neighboring width or drag the slider to restore the original input. This example covers 19 inputs with one observed change.
+[**Try the live interactive demo**](https://antares-ethan.github.io/diffseed/) in your browser (or [download the standalone HTML](https://github.com/antares-ethan/diffseed/releases/download/v0.1.0/diffseed-demo-en.html)). Click a neighboring width, drag the reduction slider to restore the original input, or copy the generated regression test. This example covers 19 inputs with one observed change.
 
 ## Use with an assistant
 
